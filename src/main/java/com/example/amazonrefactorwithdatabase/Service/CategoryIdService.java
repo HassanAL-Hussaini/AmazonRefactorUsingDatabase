@@ -2,8 +2,12 @@ package com.example.amazonrefactorwithdatabase.Service;
 
 import com.example.amazonrefactorwithdatabase.Model.CategoryID;
 import com.example.amazonrefactorwithdatabase.Repository.CategoryIdRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.Errors;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -20,21 +24,24 @@ public class CategoryIdService {
         categoryIdRepository.save(categoryID);
     }
 
-    public Boolean update(Integer id , CategoryID newCategoryID){
+    public Boolean update( Integer id , CategoryID newCategoryId){
         CategoryID oldCategoryId = categoryIdRepository.getById(id);
-        if (oldCategoryId != null){
-            oldCategoryId.setName(newCategoryID.getName());
-            categoryIdRepository.save(oldCategoryId);//نعدل على القديم ونضيف فيه معلومات الجديد ونسيفه في الداتا بيس
+        if(oldCategoryId != null){
+            oldCategoryId.setName(newCategoryId.getName());
+            //important to save data in update statement:
+            categoryIdRepository.save(oldCategoryId);
             return true;
         }
         return false;
     }
+
     public Boolean delete(Integer id){
-        if(categoryIdRepository.getById(id) != null){
-            CategoryID categoryID = categoryIdRepository.getById(id);
-            categoryIdRepository.delete(categoryID);
+        CategoryID categoryID = categoryIdRepository.getById(id);
+        if(categoryID != null){
+             categoryIdRepository.delete(categoryID);
             return true;
         }
         return false;
     }
+
 }
